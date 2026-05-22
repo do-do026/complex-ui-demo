@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complex UI Components &amp; Interactions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand" aria-label="UI Components Home">
+        <span class="nav-brand-dot"></span>
+        Complex UI
+      </a>
+      <ul class="nav-links">
+        <li><a href="#kanban">Kanban</a></li>
+        <li><a href="#cards">3D Cards</a></li>
+        <li><a href="#wizard">Wizard</a></li>
+        <li><a href="#toasts">Toasts</a></li>
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle tooltip-trigger" aria-label="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <span class="tooltip">Toggle theme</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-bg-orb hero-bg-orb-1"></div>
+      <div class="hero-bg-orb hero-bg-orb-2"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Production-Ready Components
+      </div>
+      <h1 id="hero-title">Complex UI, <span class="accent">Crafted with Care</span></h1>
+      <p>A showcase of advanced interface components built with vanilla HTML, CSS, and JavaScript. Drag, flip, scroll, and interact with every element on this page.</p>
+      <div class="hero-actions">
+        <a href="#kanban" class="btn btn-primary">
+          Explore Components
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#gallery" class="btn btn-secondary">View Gallery</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kanban Board -->
+  <section id="kanban" class="section" aria-labelledby="kanban-title">
+    <div class="section-header reveal">
+      <div class="section-label">Drag &amp; Drop</div>
+      <h2 class="section-title" id="kanban-title">Kanban Board</h2>
+      <p class="section-desc">Drag tasks between columns. Drop to reorder. Fully keyboard-accessible drag and drop with smooth animations.</p>
+      <div class="toast-demo" style="margin-top:16px">
+        <button class="btn btn-sm btn-secondary toast-trigger-success">Success Toast</button>
+        <button class="btn btn-sm btn-secondary toast-trigger-error">Error Toast</button>
+        <button class="btn btn-sm btn-secondary toast-trigger-warning">Warning Toast</button>
+        <button class="btn btn-sm btn-secondary toast-trigger-info">Info Toast</button>
+      </div>
+    </div>
+
+    <div class="kanban reveal reveal-delay-1" role="region" aria-label="Kanban task board">
+      <!-- Todo Column -->
+      <div class="kanban-col" data-col="todo">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>
+            To Do
+          </span>
+          <span class="kanban-col-count">3</span>
+        </div>
+        <div class="kanban-items">
+          <div class="kanban-item" draggable="true">
+            <div class="kanban-item-title">Redesign onboarding flow</div>
+            <div class="kanban-item-desc">Improve the first-time user experience with a guided setup wizard</div>
+            <div class="kanban-item-meta">
+              <span class="kanban-item-tag tag-design">design</span>
+              <div class="kanban-item-avatars">
+                <div class="kanban-item-avatar" style="background:#5b6af0">AK</div>
+                <div class="kanban-item-avatar" style="background:#10b981">ML</div>
+              </div>
+            </div>
+          </div>
+          <div class="kanban-item" draggable="true">
+            <div class="kanban-item-title">API rate limiting</div>
+            <div class="kanban-item-desc">Implement token bucket algorithm for public API endpoints</div>
+            <div class="kanban-item-meta">
+              <span class="kanban-item-tag tag-dev">dev</span>
+              <div class="kanban-item-avatars">
+                <div class="kanban-item-avatar" style="background:#f59e0b">RJ</div>
+              </div>
+            </div>
+          </div>
+          <div class="kanban-item" draggable="true">
+            <div class="kanban-item-title">Write documentation</div>
+            <div class="kanban-item-desc">Create comprehensive API docs with examples and playground</div>
+            <div class="kanban-item-meta">
+              <span class="kanban-item-tag tag-docs">docs</span>
+              <div class="kanban-item-avatars">
+                <div class="kanban-item-avatar" style="background:#8b5cf6">SP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="kanban-add" role="button" tabindex="0" aria-label="Add new task to To Do">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add task
+        </div>
+      </div>
+
+      <!-- In Progress Column -->
+      <div class="kanban-col" data-col="progress">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1010 10"/></svg>
+            In Progress
+          </span>
+          <span class="kanban-col-count">2</span>
+        </div>
+        <div class="kanban-items">
+          <div class="kanban-item" draggable="true">
+            <div class="kanban-item-title">Fix navigation bug</div>
+            <div class="kanban-item-desc">Mobile menu closes unexpectedly when scrolling on iOS Safari</div>
+            <div class="kanban-item-meta">
+              <span class="kanban-item-tag tag-bug">bug</span>
+              <div class="kanban-item-avatars">
+                <div class="kanban-item-avatar" style="background:#ef4444">NT</div>
+              </div>
+            </div>
+          </div>
+          <div class="kanban-item" draggable="true">
+            <div class="kanban-item-title">Dark mode support</div>
+            <div class="kanban-item-desc">Add system-aware theme switching with CSS custom properties</div>
+            <div class="kanban-item-meta">
+              <span class="kanban-item-tag tag-feature">feature</span>
+              <div class="kanban-item-avatars">
+                <div class="kanban-item-avatar" style="background:#5b6af0">AK</div>
+                <div class="kanban-item-avatar" style="background:#f59e0b">RJ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="kanban-add" role="button" tabindex="0" aria-label="Add new task to In Progress">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add task
+        </div>
+      </div>
+
+      <!-- Done Column -->
+      <div class="kanban-col" data-col="done">
+        <div class="kanban-col-header">
+          <span class="kanban-col-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Done
+          </span>
+          <span class="kanban-col-count">2</span>
+        </div>
+        <div class="kanban-items">
+          <div class="kanban-item" draggable="true">
+            <div class="kanban-item-title">Set up CI/CD pipeline</div>
+            <div class="kanban-item-desc">GitHub Actions workflow for testing, linting, and deployment</div>
+            <div class="kanban-item-meta">
+              <span class="kanban-item-tag tag-dev">dev</span>
+              <div class="kanban-item-avatars">
+                <div class="kanban-item-avatar" style="background:#f59e0b">RJ</div>
+              </div>
+            </div>
+          </div>
+          <div class="kanban-item" draggable="true">
+            <div class="kanban-item-title">Design system tokens</div>
+            <div class="kanban-item-desc">Create color, spacing, and typography tokens for the design system</div>
+            <div class="kanban-item-meta">
+              <span class="kanban-item-tag tag-design">design</span>
+              <div class="kanban-item-avatars">
+                <div class="kanban-item-avatar" style="background:#5b6af0">AK</div>
+                <div class="kanban-item-avatar" style="background:#10b981">ML</div>
+                <div class="kanban-item-avatar" style="background:#8b5cf6">SP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="kanban-add" role="button" tabindex="0" aria-label="Add new task to Done">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add task
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D Card Flip Gallery -->
+  <section id="cards" class="section" aria-labelledby="cards-title">
+    <div class="section-header reveal">
+      <div class="section-label">3D Transforms</div>
+      <h2 class="section-title" id="cards-title">Interactive Card Flip</h2>
+      <p class="section-desc">Click any card to reveal details on the back. Built with CSS 3D transforms and perspective. Fully keyboard accessible.</p>
+    </div>
+
+    <div class="card-gallery reveal reveal-delay-1" role="list" aria-label="Feature cards">
+      <div class="card-flip-container" role="listitem">
+        <div class="card-flip-inner" tabindex="0" role="button" aria-label="Performance optimization feature card">
+          <div class="card-flip-front">
+            <div class="card-flip-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div class="card-flip-body">
+              <div class="card-flip-title">Performance</div>
+              <div class="card-flip-desc">Optimized rendering with virtual scrolling and code splitting for instant load times.</div>
+              <div class="card-flip-footer">
+                <span class="card-flip-badge">Core</span>
+                <span class="card-flip-hint">Click to flip</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-flip-back">
+            <svg class="card-flip-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <h3>99 Lighthouse Score</h3>
+            <p>Lazy loading, tree shaking, and optimized bundles ensure sub-second load times across all devices.</p>
+            <span class="btn btn-sm">Learn more</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-flip-container" role="listitem">
+        <div class="card-flip-inner" tabindex="0" role="button" aria-label="Accessibility compliance feature card">
+          <div class="card-flip-front">
+            <div class="card-flip-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M7 12.5l3 3 7-7"/></svg>
+            </div>
+            <div class="card-flip-body">
+              <div class="card-flip-title">Accessibility</div>
+              <div class="card-flip-desc">WCAG 2.1 AA compliant components with full keyboard and screen reader support.</div>
+              <div class="card-flip-footer">
+                <span class="card-flip-badge">A11y</span>
+                <span class="card-flip-hint">Click to flip</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-flip-back">
+            <svg class="card-flip-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M7 12.5l3 3 7-7"/></svg>
+            <h3>Inclusive Design</h3>
+            <p>Every component tested with VoiceOver, NVDA, and keyboard-only navigation for universal access.</p>
+            <span class="btn btn-sm">Learn more</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-flip-container" role="listitem">
+        <div class="card-flip-inner" tabindex="0" role="button" aria-label="Animation system feature card">
+          <div class="card-flip-front">
+            <div class="card-flip-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            </div>
+            <div class="card-flip-body">
+              <div class="card-flip-title">Motion Design</div>
+              <div class="card-flip-desc">Spring physics and gesture-driven animations that respect reduced-motion preferences.</div>
+              <div class="card-flip-footer">
+                <span class="card-flip-badge">UX</span>
+                <span class="card-flip-hint">Click to flip</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-flip-back">
+            <svg class="card-flip-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+            <h3>60fps Animations</h3>
+            <p>GPU-accelerated transforms with spring easing curves for natural, responsive motion design.</p>
+            <span class="btn btn-sm">Learn more</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-flip-container" role="listitem">
+        <div class="card-flip-inner" tabindex="0" role="button" aria-label="Responsive design feature card">
+          <div class="card-flip-front">
+            <div class="card-flip-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="card-flip-body">
+              <div class="card-flip-title">Responsive</div>
+              <div class="card-flip-desc">Mobile-first layouts that adapt beautifully from 320px phones to 4K displays.</div>
+              <div class="card-flip-footer">
+                <span class="card-flip-badge">Layout</span>
+                <span class="card-flip-hint">Click to flip</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-flip-back">
+            <svg class="card-flip-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <h3>Every Device</h3>
+            <p>CSS Grid, container queries, and fluid typography ensure your UI looks perfect on any screen.</p>
+            <span class="btn btn-sm">Learn more</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-flip-container" role="listitem">
+        <div class="card-flip-inner" tabindex="0" role="button" aria-label="State management feature card">
+          <div class="card-flip-front">
+            <div class="card-flip-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <div class="card-flip-body">
+              <div class="card-flip-title">State Management</div>
+              <div class="card-flip-desc">Predictable state with undo/redo, optimistic updates, and offline persistence.</div>
+              <div class="card-flip-footer">
+                <span class="card-flip-badge">Data</span>
+                <span class="card-flip-hint">Click to flip</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-flip-back">
+            <svg class="card-flip-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            <h3>Zero Boilerplate</h3>
+            <p>Atomic state atoms with derived selectors, time-travel debugging, and persistent storage.</p>
+            <span class="btn btn-sm">Learn more</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-flip-container" role="listitem">
+        <div class="card-flip-inner" tabindex="0" role="button" aria-label="Testing feature card">
+          <div class="card-flip-front">
+            <div class="card-flip-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            </div>
+            <div class="card-flip-body">
+              <div class="card-flip-title">Test Coverage</div>
+              <div class="card-flip-desc">Comprehensive unit, integration, and visual regression testing with 95% code coverage.</div>
+              <div class="card-flip-footer">
+                <span class="card-flip-badge">Quality</span>
+                <span class="card-flip-hint">Click to flip</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-flip-back">
+            <svg class="card-flip-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            <h3>Ship with Confidence</h3>
+            <p>Automated CI pipeline runs 2,000+ tests on every PR. Visual snapshots catch every pixel change.</p>
+            <span class="btn btn-sm">Learn more</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-Step Form Wizard -->
+  <section id="wizard" class="section reveal" aria-labelledby="wizard-title">
+    <div class="section-header reveal">
+      <div class="section-label">Form Experience</div>
+      <h2 class="section-title" id="wizard-title">Multi-Step Wizard</h2>
+      <p class="section-desc">A four-step form with validation, progress tracking, and smooth transitions between each step.</p>
+    </div>
+
+    <div class="wizard-container reveal reveal-delay-1" role="form" aria-label="Account setup wizard">
+      <!-- Progress -->
+      <div class="wizard-progress" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" aria-label="Form progress">
+        <div class="wizard-step-indicator active">
+          <span class="wizard-step-dot">1</span>
+          <span class="wizard-step-label">Account</span>
+        </div>
+        <div class="wizard-step-indicator">
+          <span class="wizard-step-dot">2</span>
+          <span class="wizard-step-label">Profile</span>
+        </div>
+        <div class="wizard-step-indicator">
+          <span class="wizard-step-dot">3</span>
+          <span class="wizard-step-label">Preferences</span>
+        </div>
+        <div class="wizard-step-indicator">
+          <span class="wizard-step-dot">4</span>
+          <span class="wizard-step-label">Confirm</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Account -->
+      <div class="wizard-body">
+        <div class="wizard-step-content active" data-step="0">
+          <div class="form-group">
+            <label class="form-label" for="wiz-email">Email Address</label>
+            <input type="email" id="wiz-email" class="form-input" placeholder="you@company.com" required>
+            <span class="form-error-msg">Please enter a valid email address</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wiz-username">Username</label>
+            <input type="text" id="wiz-username" class="form-input" placeholder="Choose a username" required>
+            <span class="form-hint">Must be at least 4 characters</span>
+            <span class="form-error-msg">Username is required</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wiz-password">Password</label>
+            <input type="password" id="wiz-password" class="form-input" placeholder="Create a strong password" required>
+            <span class="form-error-msg">Password is required</span>
+          </div>
+        </div>
+
+        <!-- Step 2: Profile -->
+        <div class="wizard-step-content" data-step="1">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="wiz-firstname">First Name</label>
+              <input type="text" id="wiz-firstname" class="form-input" placeholder="John" required>
+              <span class="form-error-msg">First name is required</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="wiz-lastname">Last Name</label>
+              <input type="text" id="wiz-lastname" class="form-input" placeholder="Doe" required>
+              <span class="form-error-msg">Last name is required</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wiz-role">Role</label>
+            <select id="wiz-role" class="form-select" required>
+              <option value="">Select your role</option>
+              <option value="designer">Designer</option>
+              <option value="developer">Developer</option>
+              <option value="pm">Product Manager</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="form-error-msg">Please select a role</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wiz-bio">Bio</label>
+            <textarea id="wiz-bio" class="form-textarea" placeholder="Tell us a little about yourself"></textarea>
+          </div>
+        </div>
+
+        <!-- Step 3: Preferences -->
+        <div class="wizard-step-content" data-step="2">
+          <div class="form-group">
+            <label class="form-label">Plan Type</label>
+            <div class="form-check-group">
+              <label class="form-check selected">
+                <input type="radio" name="plan" value="starter" checked>
+                <div>
+                  <div class="form-check-label">Starter</div>
+                  <div class="form-check-desc">Basic features for individuals and small projects</div>
+                </div>
+              </label>
+              <label class="form-check">
+                <input type="radio" name="plan" value="pro">
+                <div>
+                  <div class="form-check-label">Professional</div>
+                  <div class="form-check-desc">Advanced tools and collaboration for growing teams</div>
+                </div>
+              </label>
+              <label class="form-check">
+                <input type="radio" name="plan" value="enterprise">
+                <div>
+                  <div class="form-check-label">Enterprise</div>
+                  <div class="form-check-desc">Custom solutions with dedicated support and SLA</div>
+                </div>
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="wiz-notify">Notification Preferences</label>
+            <select id="wiz-notify" class="form-select">
+              <option value="all">All notifications</option>
+              <option value="important">Important only</option>
+              <option value="none">None</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 4: Confirm -->
+        <div class="wizard-step-content" data-step="3">
+          <p style="font-weight:600;margin-bottom:16px">Review your information before submitting:</p>
+          <div class="wizard-summary">
+            <div class="wizard-summary-item">
+              <span class="wizard-summary-label">Email</span>
+              <span class="wizard-summary-value" data-summary="email">-</span>
+            </div>
+            <div class="wizard-summary-item">
+              <span class="wizard-summary-label">Username</span>
+              <span class="wizard-summary-value" data-summary="username">-</span>
+            </div>
+            <div class="wizard-summary-item">
+              <span class="wizard-summary-label">Name</span>
+              <span class="wizard-summary-value" data-summary="name">-</span>
+            </div>
+            <div class="wizard-summary-item">
+              <span class="wizard-summary-label">Role</span>
+              <span class="wizard-summary-value" data-summary="role">-</span>
+            </div>
+            <div class="wizard-summary-item">
+              <span class="wizard-summary-label">Plan</span>
+              <span class="wizard-summary-value" data-summary="plan">Starter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="wizard-footer">
+        <button type="button" class="btn btn-secondary wizard-prev" style="display:none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Previous
+        </button>
+        <button type="button" class="btn btn-primary wizard-next">
+          Next
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <button type="submit" class="btn btn-primary wizard-submit" style="display:none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Confirm &amp; Submit
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast Notifications -->
+  <section id="toasts" class="section reveal" aria-labelledby="toasts-title">
+    <div class="section-header reveal">
+      <div class="section-label">Notification System</div>
+      <h2 class="section-title" id="toasts-title">Toast Notifications</h2>
+      <p class="section-desc">Four types of animated toast notifications. They stack, auto-dismiss with a progress bar, and can be manually closed.</p>
+      <div class="toast-demo">
+        <button class="btn btn-sm toast-trigger-success" style="background:var(--color-success-light);color:var(--color-success);border:none">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Success
+        </button>
+        <button class="btn btn-sm toast-trigger-error" style="background:var(--color-error-light);color:var(--color-error);border:none">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Error
+        </button>
+        <button class="btn btn-sm toast-trigger-warning" style="background:var(--color-warning-light);color:var(--color-warning);border:none">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          Warning
+        </button>
+        <button class="btn btn-sm toast-trigger-info" style="background:var(--color-info-light);color:var(--color-info);border:none">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Info
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard" class="section" aria-labelledby="dashboard-title">
+    <div class="section-header reveal">
+      <div class="section-label">Data Visualization</div>
+      <h2 class="section-title" id="dashboard-title">Analytics Dashboard</h2>
+      <p class="section-desc">Interactive stats cards with live charts rendered on Canvas. Hover over the cards for tactile feedback.</p>
+    </div>
+
+    <div class="dashboard reveal reveal-delay-1" role="region" aria-label="Analytics dashboard">
+      <!-- Stat Cards -->
+      <div class="dashboard-stat reveal reveal-delay-1">
+        <div class="dashboard-stat-header">
+          <div class="dashboard-stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          </div>
+          <span class="dashboard-stat-trend up">+12.5%</span>
+        </div>
+        <div class="dashboard-stat-value">$48,294</div>
+        <div class="dashboard-stat-label">Total Revenue</div>
+      </div>
+
+      <div class="dashboard-stat reveal reveal-delay-2">
+        <div class="dashboard-stat-header">
+          <div class="dashboard-stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <span class="dashboard-stat-trend up">+8.2%</span>
+        </div>
+        <div class="dashboard-stat-value">2,847</div>
+        <div class="dashboard-stat-label">Active Users</div>
+      </div>
+
+      <div class="dashboard-stat reveal reveal-delay-3">
+        <div class="dashboard-stat-header">
+          <div class="dashboard-stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <span class="dashboard-stat-trend down">-3.1%</span>
+        </div>
+        <div class="dashboard-stat-value">94.2%</div>
+        <div class="dashboard-stat-label">Uptime</div>
+      </div>
+
+      <div class="dashboard-stat reveal reveal-delay-4">
+        <div class="dashboard-stat-header">
+          <div class="dashboard-stat-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <span class="dashboard-stat-trend up">+24.3%</span>
+        </div>
+        <div class="dashboard-stat-value">1,203</div>
+        <div class="dashboard-stat-label">New Tickets</div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="dashboard-charts">
+        <!-- Line Chart -->
+        <div class="dashboard-chart">
+          <div class="chart-header">
+            <span class="chart-title">Revenue Overview</span>
+            <div class="chart-legend">
+              <span class="chart-legend-item"><span class="chart-legend-dot accent"></span> This Year</span>
+              <span class="chart-legend-item"><span class="chart-legend-dot success"></span> Last Year</span>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-line" aria-label="Revenue line chart showing monthly data for this year and last year" role="img"></canvas>
+          </div>
+        </div>
+
+        <!-- Donut Chart -->
+        <div class="dashboard-chart">
+          <div class="chart-header">
+            <span class="chart-title">Traffic Sources</span>
+          </div>
+          <div class="chart-canvas-wrap" style="position:relative">
+            <canvas id="chart-donut" aria-label="Donut chart showing traffic source distribution" role="img"></canvas>
+            <div class="donut-center">
+              <div class="donut-center-value">14.2K</div>
+              <div class="donut-center-label">Total Visits</div>
+            </div>
+          </div>
+          <div class="chart-legend" style="margin-top:16px">
+            <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#5b6af0"></span> Desktop 45%</span>
+            <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#10b981"></span> Mobile 30%</span>
+            <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#f59e0b"></span> Tablet 15%</span>
+            <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#ef4444"></span> Other 10%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Infinite Scroll Gallery -->
+  <section id="gallery" class="section" aria-labelledby="gallery-title">
+    <div class="section-header reveal">
+      <div class="section-label">Infinite Scroll</div>
+      <h2 class="section-title" id="gallery-title">Design Gallery</h2>
+      <p class="section-desc">A masonry-style gallery with infinite scroll. Keep scrolling to load more. Click any item to open the lightbox viewer.</p>
+    </div>
+
+    <div class="gallery-grid reveal reveal-delay-1" role="list" aria-label="Design gallery">
+      <!-- Items loaded via JS -->
+    </div>
+    <div class="gallery-loader" role="status" aria-label="Loading more items">
+      <div class="gallery-loader-spinner"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="text-align:center;padding:60px 24px;color:var(--color-text-tertiary);font-size:0.875rem">
+    <p>Built with vanilla HTML, CSS, and JavaScript. No frameworks required.</p>
+  </footer>
+
+  <!-- Toast Container (populated by JS) -->
+  <div class="toast-container" aria-live="polite" aria-relevant="additions"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
